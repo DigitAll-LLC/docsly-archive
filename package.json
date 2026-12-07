@@ -1,0 +1,23 @@
+{
+  "name": "docsly-archive",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Reads Docsly backup and export archives (.docsly) with nothing but the passphrase",
+  "license": "MIT",
+  "type": "module",
+  "exports": "./src/index.js",
+  "bin": {
+    "docsly": "cli/docsly.js"
+  },
+  "files": [
+    "src",
+    "cli",
+    "SPEC.md"
+  ],
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\""
+  }
+}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- connect-src 'none': the page cannot send anything anywhere. Besides its own files, it loads only
+     blob: URLs it creates; object-src and frame-src allow them because a PDF opened from here in a new
+     tab inherits this policy and is shown through the browser's built-in viewer. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; frame-src blob:; object-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Docsly archive viewer</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1 data-t="title">Docsly archive viewer</h1>
+    <p class="lead" data-t="lead">Open a .docsly backup or export in this browser. The file and the passphrase never leave this
+      device: the page is not allowed to make network requests.</p>
+  </header>
+
+  <section id="pick">
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept=".docsly,.docsp3,application/octet-stream">
+      <span data-t="drop">Choose a .docsly file, or drop it here</span>
+    </label>
+  </section>
+
+  <section id="unlock" hidden>
+    <p id="file-name" class="file-name"></p>
+    <form id="unlock-form" autocomplete="off">
+      <label for="passphrase" data-t="passphrase">Passphrase</label>
+      <div class="row">
+        <input type="password" id="passphrase" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+        <button type="submit" data-t="open">Open</button>
+      </div>
+    </form>
+  </section>
+
+  <p id="status" role="status" aria-live="polite"></p>
+
+  <section id="contents" hidden>
+    <div class="toolbar">
+      <p id="summary"></p>
+      <div class="actions">
+        <button type="button" id="download-all" data-t="downloadAll">Download all as ZIP</button>
+        <button type="button" id="close" class="secondary" data-t="close">Close</button>
+      </div>
+    </div>
+    <progress id="progress" max="1" value="0" hidden></progress>
+    <ul id="tree" class="tree"></ul>
+  </section>
+
+  <footer>
+    <p data-t="footer">This page decrypts with your browser's built-in Web Crypto. Source code and the format specification are published with it.</p>
+  </footer>
+</main>
+</body>
+</html>
